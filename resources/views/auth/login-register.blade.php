@@ -1,18 +1,27 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>HousePoint</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
+@extends('layouts.public')
+
+@section('title', 'HousePoint - Login & Register')
+
+@section('content')
+<div class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md">
         <!-- Logo/Brand -->
         <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold text-gray-800">HousePoint</h1>
+            <a href="{{ route('home') }}" class="inline-block">
+                <h1 class="text-3xl font-bold text-gray-800 hover:text-blue-600 transition-colors">HousePoint</h1>
+            </a>
             <p class="text-gray-600 mt-2">Platform Katalog Properti Terpercaya</p>
+        </div>
+
+        <!-- Tombol Kembali ke Beranda -->
+        <div class="mb-4 text-center">
+            <a href="{{ route('home') }}" 
+               class="inline-flex items-center text-gray-600 hover:text-blue-600 transition-colors duration-200 bg-white px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md text-sm font-medium">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Kembali ke Beranda
+            </a>
         </div>
 
         <!-- Card Container -->
@@ -31,19 +40,19 @@
 
             <!-- Alert Messages -->
             @if(session('success'))
-                <div class="mx-6 mt-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+                <div class="mx-6 mt-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded-lg text-sm">
                     {{ session('success') }}
                 </div>
             @endif
 
             @if(session('error'))
-                <div class="mx-6 mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+                <div class="mx-6 mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm">
                     {{ session('error') }}
                 </div>
             @endif
 
             @if($errors->any())
-                <div class="mx-6 mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+                <div class="mx-6 mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm">
                     <ul class="list-disc list-inside">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -70,12 +79,19 @@
 
                     <div>
                         <label for="login_password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
-                        <input type="password" 
-                               name="password" 
-                               id="login_password"
-                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                               placeholder="••••••••"
-                               required>
+                        <div class="relative">
+                            <input type="password" 
+                                   name="password" 
+                                   id="login_password"
+                                   class="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                   placeholder="••••••••"
+                                   required>
+                            <button type="button" 
+                                    class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
+                                    onclick="togglePassword('login_password', this)">
+                                <i class="fas fa-eye text-sm"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="flex items-center justify-between">
@@ -84,11 +100,11 @@
                             <span class="ml-2 text-sm text-gray-600">Ingat saya</span>
                         </label>
                         
-                        <a href="#" class="text-sm text-blue-600 hover:text-blue-800">Lupa password?</a>
+                        <a href="{{ route('password.request') }}" class="text-sm text-blue-600 hover:text-blue-800">Lupa password?</a>
                     </div>
 
                     <button type="submit" 
-                            class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-all duration-300 font-medium">
+                            class="w-full bg-blue-600 text-white py-2.5 px-4 rounded-lg hover:bg-blue-700 transition-all duration-300 font-medium">
                         Masuk
                     </button>
                 </form>
@@ -133,27 +149,44 @@
 
                     <div>
                         <label for="register_password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
-                        <input type="password" 
-                               name="password" 
-                               id="register_password"
-                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                               placeholder="Minimal 8 karakter"
-                               required>
-                        <p class="mt-1 text-xs text-gray-500">Password harus mengandung huruf besar, kecil, angka, dan simbol</p>
+                        <div class="relative">
+                            <input type="password" 
+                                    name="password" 
+                                    id="register_password"
+                                    class="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                    placeholder="Minimal 8 karakter"
+                                    required>
+                            <button type="button" 
+                                    class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
+                                    onclick="togglePassword('register_password', this)">
+                                <i class="fas fa-eye text-sm"></i>
+                            </button>
+                        </div>
+                        <p class="mt-1 text-xs text-gray-400">
+                            <i class="fas fa-info-circle mr-1"></i> 
+                            Minimal 8 karakter. Sebaiknya gunakan kombinasi huruf besar, kecil, angka, dan simbol.
+                        </p>
                     </div>
 
                     <div>
                         <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Konfirmasi Password</label>
-                        <input type="password" 
-                               name="password_confirmation" 
-                               id="password_confirmation"
-                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                               placeholder="Ulangi password"
-                               required>
+                        <div class="relative">
+                            <input type="password" 
+                                    name="password_confirmation" 
+                                    id="password_confirmation"
+                                    class="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                    placeholder="Ulangi password"
+                                    required>
+                            <button type="button" 
+                                    class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
+                                    onclick="togglePassword('password_confirmation', this)">
+                                <i class="fas fa-eye text-sm"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <button type="submit" 
-                            class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-all duration-300 font-medium">
+                            class="w-full bg-blue-600 text-white py-2.5 px-4 rounded-lg hover:bg-blue-700 transition-all duration-300 font-medium">
                         Daftar Sekarang
                     </button>
                 </form>
@@ -168,44 +201,66 @@
             </div>
         </div>
     </div>
+</div>
+@endsection
 
-    <!-- JavaScript untuk Tab Switching -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const loginTab = document.getElementById('loginTab');
-            const registerTab = document.getElementById('registerTab');
-            const loginForm = document.getElementById('loginForm');
-            const registerForm = document.getElementById('registerForm');
+@push('scripts')
+<script>
+    // ==========================================
+    // TOGGLE PASSWORD
+    // ==========================================
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+        const icon = button.querySelector('i');
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
 
-            // Switch to Login
-            loginTab.addEventListener('click', function() {
-                loginForm.classList.remove('hidden');
-                registerForm.classList.add('hidden');
-                
-                loginTab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
-                loginTab.classList.remove('text-gray-500');
-                
-                registerTab.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
-                registerTab.classList.add('text-gray-500');
-            });
+    // ==========================================
+    // TAB SWITCHING
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
 
-            // Switch to Register
-            registerTab.addEventListener('click', function() {
-                registerForm.classList.remove('hidden');
-                loginForm.classList.add('hidden');
-                
-                registerTab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
-                registerTab.classList.remove('text-gray-500');
-                
-                loginTab.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
-                loginTab.classList.add('text-gray-500');
-            });
-
-            // Check if there are validation errors and switch to register tab if needed
-            @if($errors->has('nama_lengkap') || $errors->has('password_confirmation'))
-                registerTab.click();
-            @endif
+        // Switch to Login
+        loginTab.addEventListener('click', function() {
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            
+            loginTab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+            loginTab.classList.remove('text-gray-500');
+            
+            registerTab.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+            registerTab.classList.add('text-gray-500');
         });
-    </script>
-</body>
-</html>
+
+        // Switch to Register
+        registerTab.addEventListener('click', function() {
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+            
+            registerTab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+            registerTab.classList.remove('text-gray-500');
+            
+            loginTab.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+            loginTab.classList.add('text-gray-500');
+        });
+
+        // Check if there are validation errors and switch to register tab if needed
+        @if($errors->has('nama_lengkap') || $errors->has('password_confirmation'))
+            registerTab.click();
+        @endif
+    });
+</script>
+@endpush

@@ -16,12 +16,28 @@ class CheckRole
 
         $user = Auth::user();
         
+        // Cek apakah user memiliki salah satu role yang diizinkan
+        $hasRole = false;
         foreach ($roles as $role) {
             if ($user->hasRole($role)) {
-                return $next($request);
+                $hasRole = true;
+                break;
             }
         }
 
-        abort(403, 'Unauthorized access.');
+        if (!$hasRole) {
+            abort(403, 'Unauthorized access.');
+        }
+
+        // Untuk customer, wajib verifikasi OTP
+        if ($user->hasRole('customer') && !$user->hasVerifiedEmail()) {
+            // Simpan user_id di session agar bisa lanjut verifikasi
+            session(['otp_user_id' => $user->id]);
+            
+            return redirect()->route('verification.otp.form')
+                ->with('error', 'Anda harus verifikasi email terlebih dahulu.');
+        }
+
+        return $next($request);
     }
 }

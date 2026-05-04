@@ -1,43 +1,66 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
-    @vite(['resources/css/app.css'])
-</head>
-<body class="bg-gray-100">
-    <div class="min-h-screen">
-        <nav class="bg-white shadow-sm">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between h-16">
-                    <div class="flex items-center">
-                        <h1 class="text-xl font-semibold">Admin Dashboard</h1>
-                    </div>
-                    <div class="flex items-center">
-                        <span class="mr-4">Welcome, {{ Auth::user()->profile->nama_lengkap ?? Auth::user()->email }}</span>
-                        <span class="mr-4 px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
-                            {{ Auth::user()->role->nama_role }}
-                        </span>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="text-red-600 hover:text-red-800">Logout</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </nav>
+@extends('layouts.admin')
 
-        <main class="py-10">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                    <div class="p-6 bg-white border-b border-gray-200">
-                        <h2 class="text-2xl font-bold mb-4">Panel Administrasi</h2>
-                        <p class="text-gray-600">Kelola properti dan pengguna dari sini.</p>
-                    </div>
+@section('title', 'Dashboard Admin - HousePoint')
+
+@section('content')
+<div class="max-w-7xl mx-auto">
+    <div class="mb-8">
+        <h1 class="text-2xl font-bold text-gray-800">Dashboard Admin</h1>
+        <p class="text-gray-500 mt-1">Panel administrasi HousePoint</p>
+    </div>
+    
+    {{-- Stats Grid --}}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center justify-between mb-4">
+                <p class="text-sm text-gray-500 font-medium">Total Properti</p>
+                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-building text-blue-600 text-sm"></i>
                 </div>
             </div>
-        </main>
+            <p class="text-3xl font-bold text-gray-800">0</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center justify-between mb-4">
+                <p class="text-sm text-gray-500 font-medium">Total User</p>
+                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-users text-green-600 text-sm"></i>
+                </div>
+            </div>
+            <p class="text-3xl font-bold text-gray-800">0</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center justify-between mb-4">
+                <p class="text-sm text-gray-500 font-medium">Seller Pending</p>
+                <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-clock text-yellow-600 text-sm"></i>
+                </div>
+            </div>
+            <p class="text-3xl font-bold text-yellow-600">0</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center justify-between mb-4">
+                <p class="text-sm text-gray-500 font-medium">Laporan Masuk</p>
+                <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-flag text-red-600 text-sm"></i>
+                </div>
+            </div>
+            <p class="text-3xl font-bold text-red-600">0</p>
+        </div>
     </div>
-</body>
-</html>
+
+    {{-- Welcome Card --}}
+    <div class="bg-white rounded-xl shadow-sm p-8 text-center">
+        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-crown text-3xl text-blue-600"></i>
+        </div>
+        <h2 class="text-xl font-semibold text-gray-800 mb-2">Panel Administrasi</h2>
+        <p class="text-gray-500 max-w-md mx-auto">
+            Kelola properti, user, dan verifikasi seller dari sini. Fitur lengkap akan segera hadir.
+        </p>
+    </div>
+</div>
+@endsection

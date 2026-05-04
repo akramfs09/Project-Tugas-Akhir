@@ -1,40 +1,66 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Customer</title>
-    @vite(['resources/css/app.css'])
-</head>
-<body class="bg-gray-100">
-    <div class="min-h-screen">
-        <nav class="bg-white shadow-sm">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between h-16">
-                    <div class="flex items-center">
-                        <h1 class="text-xl font-semibold">Dashboard Customer</h1>
-                    </div>
-                    <div class="flex items-center">
-                        <span class="mr-4">Welcome, {{ Auth::user()->profile->nama_lengkap ?? Auth::user()->email }}</span>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="text-red-600 hover:text-red-800">Logout</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </nav>
+@extends('layouts.customer')
 
-        <main class="py-10">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                    <div class="p-6 bg-white border-b border-gray-200">
-                        <h2 class="text-2xl font-bold mb-4">Selamat Datang di Platform Katalog Properti!</h2>
-                        <p class="text-gray-600">Jelajahi berbagai properti impian Anda.</p>
-                    </div>
+@section('title', 'Dashboard Customer - HousePoint')
+
+@section('content')
+<div class="max-w-7xl mx-auto">
+    <div class="mb-8">
+        <h1 class="text-2xl font-bold text-gray-800">Dashboard Customer</h1>
+        <p class="text-gray-500 mt-1">Selamat datang, {{ auth()->user()->profile->nama_lengkap ?? 'User' }}!</p>
+    </div>
+    
+    {{-- Stats Grid --}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-heart text-blue-600"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm text-gray-500">Properti Favorit</p>
+                    <p class="text-2xl font-bold text-gray-800">0</p>
                 </div>
             </div>
-        </main>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-eye text-green-600"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm text-gray-500">Properti Dilihat</p>
+                    <p class="text-2xl font-bold text-gray-800">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-flag text-yellow-600"></i>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm text-gray-500">Laporan Saya</p>
+                    <p class="text-2xl font-bold text-gray-800">0</p>
+                </div>
+            </div>
+        </div>
     </div>
-</body>
-</html>
+
+    {{-- Welcome Card --}}
+    <div class="bg-white rounded-xl shadow-sm p-8 border border-gray-100 text-center">
+        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-smile text-3xl text-blue-600"></i>
+        </div>
+        <h2 class="text-xl font-semibold text-gray-800 mb-2">Selamat Datang di HousePoint!</h2>
+        <p class="text-gray-500 max-w-md mx-auto">
+            Jelajahi berbagai properti impian Anda. Fitur lengkap akan segera hadir.
+        </p>
+        <a href="{{ route('home') }}" 
+           class="inline-block mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-all text-sm font-medium">
+            <i class="fas fa-search mr-2"></i> Jelajahi Properti
+        </a>
+    </div>
+</div>
+@endsection

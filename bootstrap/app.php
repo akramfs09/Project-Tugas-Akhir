@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CheckRole;
+use App\Http\Middleware\SellerMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,8 +14,20 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
-            'role' => CheckRole::class
+            'role' => CheckRole::class,
+            'seller' => SellerMiddleware::class,
         ]);
+        
+        // Redirect user yang sudah login ke dashboard sesuai role
+        $middleware->redirectUsersTo(function () {
+            $user = auth()->user();
+            
+            if ($user && $user->isAdmin()) {
+                return route('admin.dashboard');
+            }
+            
+            return route('customer.dashboard');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
